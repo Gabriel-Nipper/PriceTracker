@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PriceTracker — eBay Product Index</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">PriceTracker</p>
+        <h1>Build a live index for every product your company sells.</h1>
+        <p class="lede">
+          Track official product prices on eBay, watch trends, and turn price changes
+          into a synthetic “stock” you can monitor daily.
+        </p>
+        <div class="hero-actions">
+          <button class="primary" id="refresh-data">Refresh sample data</button>
+          <button class="ghost" id="toggle-metrics">Toggle metrics</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span>Company Index</span>
+          <span class="pill" id="company-name">Loading…</span>
+        </div>
+        <div class="hero-card-body">
+          <div>
+            <p class="metric-label">Synthetic stock price</p>
+            <p class="metric-value" id="index-price">—</p>
+            <p class="metric-sub" id="index-change">—</p>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <p class="metric-label">Products tracked</p>
+            <p class="metric-value" id="product-count">—</p>
+            <p class="metric-sub" id="coverage">—</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Latest eBay pricing</h2>
+            <p class="muted">
+              Every official product gets its own ticker. The index aggregates the
+              most recent prices across the lineup.
+            </p>
+          </div>
+          <div class="panel-actions">
+            <input
+              type="search"
+              id="search"
+              placeholder="Search products"
+              aria-label="Search products"
+            />
+            <select id="sort">
+              <option value="name">Sort by name</option>
+              <option value="price">Sort by price</option>
+              <option value="change">Sort by 7d change</option>
+            </select>
+          </div>
+        </div>
+        <div class="table" id="product-table">
+          <div class="table-header">
+            <span>Product</span>
+            <span>Latest price</span>
+            <span>7d change</span>
+            <span>Listing momentum</span>
+          </div>
+          <div class="table-body" id="product-rows"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>How we build the synthetic stock</h2>
+            <p class="muted">
+              Pull verified eBay listings for every official SKU, normalize prices,
+              then average the latest price per product.
+            </p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="step-number">1</span>
+            <div>
+              <h3>Catalog ingest</h3>
+              <p>
+                Import the full official product catalog from your company system or
+                a CSV file.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <div>
+              <h3>eBay match</h3>
+              <p>
+                Match each product to verified eBay listings, filtering for new and
+                official sellers.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <div>
+              <h3>Price index</h3>
+              <p>
+                Roll the latest price into a synthetic index and measure weekly price
+                momentum.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Prototype data shown. Integrate with the eBay Browse API for real-time
+        pricing updates.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

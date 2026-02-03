@@ -1,0 +1,35 @@
+{
+  "company": "Helios Audio",
+  "products": [
+    {
+      "name": "Helios Orbit Wireless Speaker",
+      "ticker": "ORBIT",
+      "latestPrice": 189.99,
+      "history": [169.0, 172.5, 176.0, 182.0, 185.5, 189.99]
+    },
+    {
+      "name": "Helios Beam Studio Headphones",
+      "ticker": "BEAM",
+      "latestPrice": 249.0,
+      "history": [230.0, 235.0, 238.5, 242.0, 246.0, 249.0]
+    },
+    {
+      "name": "Helios Pulse Smart Earbuds",
+      "ticker": "PULSE",
+      "latestPrice": 129.5,
+      "history": [118.0, 120.0, 121.0, 125.0, 127.5, 129.5]
+    },
+    {
+      "name": "Helios Wave Audio Interface",
+      "ticker": "WAVE",
+      "latestPrice": 349.0,
+      "history": [329.0, 333.0, 336.0, 339.0, 344.0, 349.0]
+    },
+    {
+      "name": "Helios Nova Turntable",
+      "ticker": "NOVA",
+      "latestPrice": 479.0,
+      "history": [465.0, 468.0, 471.5, 473.0, 476.0, 479.0]
+    }
+  ]
+}
