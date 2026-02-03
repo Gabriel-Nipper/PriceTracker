@@ -1,30 +1,49 @@
-# PriceTracker
+# Sneaker Market MVP
 
-PriceTracker is a lightweight prototype for a company-wide price index built from eBay listing data.
-It models each official product as a ticker and rolls the most recent prices into a synthetic
-"stock" so you can monitor price momentum across the entire catalog.
+A minimal “stock market for sneakers” MVP that tracks authenticated eBay *sold* listings, aggregates daily prices by SKU/size/condition, and builds a volume-weighted Sneaker Index. This repo uses a pluggable data provider (no HTML scraping), a SQLite database, and a lightweight HTML/CSS/JS frontend with Chart.js.
 
-## What this prototype includes
+## Core architecture
 
-- A static web UI that shows product pricing, weekly change, and momentum sparklines.
-- Sample catalog data that mimics official SKUs and eBay price history.
-- A clear workflow for turning product prices into an aggregate index.
+- **Backend**: Node.js + Express (`src/server.js`)
+- **Database**: SQLite (`data/sneaker-market.db`) with SQL migrations
+- **Frontend**: Static HTML/CSS/JS in `public/`
+- **Jobs**: `npm run ingest` for daily ingestion (cron-ready)
 
-## How to run
-
-Use any static file server from the repository root, for example:
+## Setup
 
 ```bash
-python -m http.server 8000
+npm install
+npm run migrate
+npm run seed
+npm run ingest
+npm run dev
 ```
 
-Then open `http://localhost:8000/web/` in your browser.
+Open `http://localhost:3000/dashboard`.
 
-## Next steps for real data
+## Ingestion flow
 
-1. Ingest your official product catalog (CSV, PIM, or internal API).
-2. Use the eBay Browse API to search verified listings for each product SKU.
-3. Normalize listings into a single daily price per product (median or VWAP).
-4. Store historical prices and compute the index with a simple average.
+1. Load the sneaker universe from SQLite (`sneaker_universe`).
+2. Fetch *sold* listings via a provider (`DataProvider` interface).
+3. Filter for authenticated listings only.
+4. Insert raw sales and aggregate daily metrics by SKU + size + condition.
+5. Rebuild the Sneaker Index using reference size 9 (configurable).
 
-The UI is intentionally framework-free so you can swap in a real API once the data pipeline is ready.
+## Expand the sneaker universe
+
+Update `src/scripts/seed.js` or insert rows into `sneaker_universe`. A CSV import script can be added later by following the seed pattern.
+
+## Environment variables
+
+- `PORT` (default: 3000)
+- `DB_PATH` (default: `data/sneaker-market.db`)
+- `REFERENCE_SIZE` (default: 9)
+- `REFERENCE_CONDITION` (default: `new`)
+
+## Data provider notes
+
+A mock provider (`src/providers/MockEbayProvider.js`) reads from `data/sample-sales.json`. Swap in an eBay API provider by implementing `fetchSoldListings()` in a new class and wiring it into `src/scripts/run-ingest.js`.
+
+## Security & compliance
+
+This repo does **not** include HTML scraping. Replace the mock provider with an official eBay API integration to stay within rate limits and TOS.

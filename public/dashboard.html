@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sneaker Market MVP — Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body data-page="dashboard">
+    <header>
+      <div>
+        <h1>Sneaker Market</h1>
+        <p class="muted">Authenticated eBay sold data for liquid sneaker tickers.</p>
+      </div>
+      <nav>
+        <a class="active" href="/dashboard">Dashboard</a>
+        <a href="/watchlist">Watchlist</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h2>Sneaker Index</h2>
+          <p class="muted">Volume-weighted index built from the most liquid size 9 sales.</p>
+        </div>
+        <canvas id="indexChart"></canvas>
+      </section>
+
+      <section class="table">
+        <div class="table-header">
+          <span>Top movers (7d)</span>
+          <span>Latest price</span>
+          <span>7d change</span>
+          <span>Volume</span>
+        </div>
+        <div id="topMovers"></div>
+      </section>
+
+      <section class="table">
+        <div class="table-header">
+          <span>Most liquid</span>
+          <span>Latest price</span>
+          <span>Volume</span>
+          <span>Liquidity score</span>
+        </div>
+        <div id="liquidList"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Data shown is from the mock provider. Replace with eBay Browse API later.</p>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

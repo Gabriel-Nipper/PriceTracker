@@ -1,0 +1,17 @@
+{
+  "name": "sneaker-market-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "migrate": "node src/scripts/migrate.js",
+    "seed": "node src/scripts/seed.js",
+    "ingest": "node src/scripts/run-ingest.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.0",
+    "express": "^4.19.2",
+    "node-cron": "^3.0.3"
+  }
+}

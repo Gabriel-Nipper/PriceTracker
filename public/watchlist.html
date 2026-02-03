@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sneaker Market MVP — Watchlist</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="watchlist">
+    <header>
+      <div>
+        <h1>Watchlist</h1>
+        <p class="muted">Track tickers you care about.</p>
+      </div>
+      <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a class="active" href="/watchlist">Watchlist</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <form id="watchlistForm" class="controls">
+          <input id="tickerInput" type="text" placeholder="Ticker (e.g. AJ1LF)" />
+          <button type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="table">
+        <div class="table-header">
+          <span>Ticker</span>
+          <span>Added</span>
+        </div>
+        <div id="watchlistItems"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Watchlist data is stored locally in SQLite.</p>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
